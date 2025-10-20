@@ -1,0 +1,27 @@
+use crate::{Bill, Bills, get_input, get_bill_amounts};
+
+pub fn add_bill(bills: &mut Bills) {
+      println!("Bill name: ");
+
+      let name = match get_input() {
+            Some(name) => name,
+            None => return,
+      };
+
+      let amount = match get_bill_amounts() {
+            Some(amount) => amount,
+            None => return,
+      };
+
+      let bill = Bill {name, amount};
+      bills.add(bill);
+      println!("Bill added successfully!");
+}
+
+pub fn view_bill(bills: &Bills) {
+      for bill in bills.get_all() {
+            println!("{:?}", bill);
+      }
+
+}
+
