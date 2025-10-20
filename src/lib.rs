@@ -1,4 +1,4 @@
-use std::io;
+use std::{collections::HashMap, io};
 
 pub mod menu;
 
@@ -10,21 +10,25 @@ pub struct Bill {
 }
 
 pub struct Bills {
-      val: Vec<Bill>,
+      inner: HashMap<String, Bill>,
 }
 
 impl Bills {
       pub fn new() -> Self {
-            Self { val: vec![] }
+            Self { inner: HashMap::new() }
       }
 
       fn add(&mut self, bill: Bill) {
-            self.val.push(bill);
+            self.inner.insert(bill.name.to_string(), bill);
       }
 
       fn get_all(&self) -> Vec<&Bill> {
-            self.val.iter().collect()
+            self.inner.values().collect()
       }
+
+      fn remove_bill(&mut self, name: &str) -> bool {
+            self.inner.remove(name).is_some()  // Option<Bill>
+      }  
 }
 
 pub fn get_input() -> Option<String> {
@@ -61,7 +65,7 @@ fn get_bill_amounts() -> Option<f64> {
             match parsed_input {
                   Ok(amount) => return Some(amount),
                   Err(_) => {
-                        println!("Invalid amount. Please enter a valid number:");
+                        println!("Ininnerid amount. Please enter a innerid number:");
                   }
             }
 
@@ -71,6 +75,7 @@ fn get_bill_amounts() -> Option<f64> {
 pub enum MainMenu {
       AddBill,
       ViewBill,
+      RemoveBill,
 }
 
 
@@ -79,6 +84,7 @@ impl MainMenu {
             match input {
                   "1" => Some(Self::AddBill),
                   "2" => Some(Self::ViewBill),
+                  "3" => Some(Self::RemoveBill),
                   _ => None,
             }
       }
@@ -88,6 +94,7 @@ impl MainMenu {
             println!(" == Bill Manager ==");
             println!("1. Add Bill");
             println!("2. View Bill");
+            println!("3. Remove Bill");
             println!("");
             println!("Please enter your choice: ");
       }

@@ -11,6 +11,7 @@ fn main() {
             match MainMenu::from_str(input.as_str()) {
                   Some(MainMenu::AddBill) => menu::add_bill(&mut bills),
                   Some(MainMenu::ViewBill) => menu::view_bill(&bills),
+                  Some(MainMenu::RemoveBill) => menu::remove_bills(&mut bills),
                   None => return,
             }
       }

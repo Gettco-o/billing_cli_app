@@ -25,3 +25,21 @@ pub fn view_bill(bills: &Bills) {
 
 }
 
+pub fn remove_bills(bills: &mut Bills) {
+      for bill in bills.get_all() {
+            println!("{:?}", bill);
+      }
+
+      println!("Enter the name of the bill to remove: ");
+      let name = match get_input() {
+            Some(name) => name,
+            None => return,
+      };
+
+      if bills.remove_bill(&name) {
+            println!("Bill '{}' removed successfully!", name);
+      } else {
+            println!("Bill '{}' not found.", name);
+      }
+}
+
