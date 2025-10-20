@@ -26,9 +26,21 @@ impl Bills {
             self.inner.values().collect()
       }
 
-      fn remove_bill(&mut self, name: &str) -> bool {
+      fn remove(&mut self, name: &str) -> bool {
             self.inner.remove(name).is_some()  // Option<Bill>
+      }
+
+      fn update(&mut self, name: &str, amount: f64) -> bool {
+            match self.inner.get_mut(name) {
+                  Some(bill) => {
+                        bill.amount = amount;
+                        true
+                  },
+                  None => false,
+            }
       }  
+
+
 }
 
 pub fn get_input() -> Option<String> {
@@ -76,6 +88,7 @@ pub enum MainMenu {
       AddBill,
       ViewBill,
       RemoveBill,
+      UpdateBill,
 }
 
 
@@ -85,6 +98,7 @@ impl MainMenu {
                   "1" => Some(Self::AddBill),
                   "2" => Some(Self::ViewBill),
                   "3" => Some(Self::RemoveBill),
+                  "4" => Some(Self::UpdateBill),
                   _ => None,
             }
       }
@@ -95,6 +109,7 @@ impl MainMenu {
             println!("1. Add Bill");
             println!("2. View Bill");
             println!("3. Remove Bill");
+            println!("4. Update Bill");
             println!("");
             println!("Please enter your choice: ");
       }
